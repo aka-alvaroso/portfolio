@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight, Pin, BadgeCheck } from "@lucide/astro";
+import ContactLoop from './ContactLoop.astro';
 import Settings from './Settings.astro';
 import type { Locale } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
@@ -16,13 +17,20 @@ const t = useTranslations(lang);
 <section id="contact" class="relative pb-0 overflow-hidden">
   <!-- "Let's work together" -->
   <div style="height: 180px;"></div>
-  <div class="relative flex flex-col items-center justify-center z-10">
+  <div class="relative flex flex-col items-center z-10 -mt-[60px] h-[min(120vw,504px)] sm:h-[500px] pt-[min(25.5vw,100px)] sm:pt-[120px]">
+    <ContactLoop />
     <h2
-      class="relative font-black italic text-[clamp(2rem,5vw,3rem)] leading-tight text-ink text-center z-10"
+      class="relative font-black italic text-[clamp(2rem,5vw,3rem)] max-[359px]:text-[26px] leading-tight text-ink text-center z-10"
       style="padding: 16px 32px;"
     >
       {t.footer.title1}<br />{t.footer.title2}
     </h2>
+    <a
+      href="mailto:hi@alvaroso.dev"
+      class="relative z-10 bg-ink text-canvas font-bold text-[15px] max-[359px]:text-[14px] sm:text-[16px] px-4 max-[359px]:px-3 sm:px-5 py-3 max-[359px]:py-2.5 rounded-2xl flex items-center gap-2 hover:opacity-80 transition-opacity"
+    >
+      hi@alvaroso.dev <ArrowUpRight size={20} stroke-width={3} />
+    </a>
   </div>
 
   <!-- Yellow arch footer -->
@@ -53,7 +61,7 @@ const t = useTranslations(lang);
       <img src="/2026/logo.svg" alt="Logo" style="margin-top: 40px; width: 48px; height: auto;" />
 
       <!-- Three columns -->
-      <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-x-48 mt-6 md:mt-16">
+      <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-x-[calc(31vw-206px)] xl:gap-x-48 mt-6 md:mt-16">
         <!-- Navigate -->
         <div>
           <p class="font-black text-[clamp(16px,2vw,24px)] text-ink mb-3 flex items-center gap-2">
