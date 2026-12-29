@@ -28,15 +28,15 @@ const conferenceImages = [
   <!-- Blue strip - mobile -->
   <div class="sm:hidden absolute left-0 pointer-events-none z-20" style="top: 45px; width: 100vw; max-width: 420px;">
     <svg viewBox="0 0 402 1446" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
-      <path class="strip-path" d="M410 5.58105C291.333 52.4144 -50.5 -27.4883 -50.5 134.081C-50.5 545.081 484 89.0811 443 627.081C254 850.581 9.49998 532.581 -50.5 871.081C-87.2405 1078.36 209.184 1003.68 303 1062.58C715.5 1321.58 252.5 1439.08 -61 1439.08" stroke="#48ACF0" stroke-width="12"/>
+      <path class="strip-talks strip-talks-s" d="M410 5.58105C291.333 52.4144 -50.5 -27.4883 -50.5 134.081C-50.5 545.081 484 89.0811 443 627.081C254 850.581 9.49998 532.581 -50.5 871.081C-87.2405 1078.36 209.184 1003.68 303 1062.58C715.5 1321.58 252.5 1439.08 -61 1439.08" stroke="#48ACF0" stroke-width="12"/>
     </svg>
   </div>
 
   <!-- Blue strip - tablet -->
-  <div class="hidden sm:block xl:hidden absolute pointer-events-none z-0" style="top: 0; left: 0; width: 100vw;">
+  <div class="hidden sm:block xl:hidden absolute inset-y-0 overflow-hidden pointer-events-none z-0" style="left: 0; width: 100vw;">
     <svg viewBox="0 0 678 1647" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
       <g transform="translate(-50, 100)">
-        <path class="strip-path" d="M373.164 5.18335C292.866 52.0002 136.871 182.121 183.697 328.07C242.229 510.506 538.609 119.643 651.951 523.001C785.932 963.846 206.027 563.487 165.427 901.868C140.566 1109.07 283.007 1130.8 437.786 1155.28C680.163 1193.61 550.278 1509.26 85.5 1618.68C-36 1647.29 -23.5 1640.18 -23.5 1640.18" stroke="#48ACF0" stroke-width="12"/>
+        <path class="strip-talks strip-talks-m" d="M373.164 5.18335C292.866 52.0002 136.871 182.121 183.697 328.07C242.229 510.506 538.609 119.643 651.951 523.001C785.932 963.846 206.027 563.487 165.427 901.868C140.566 1109.07 283.007 1130.8 437.786 1155.28C680.163 1193.61 550.278 1509.26 85.5 1618.68C-36 1647.29 -23.5 1640.18 -23.5 1640.18" stroke="#48ACF0" stroke-width="12"/>
       </g>
     </svg>
   </div>
@@ -117,8 +117,47 @@ const conferenceImages = [
   </div>
 </section>
 
+<style is:global>
+  /* From 415px to 1279px the strip would run into the contact ribbon, so it stops
+     inside this section with a round tip. --len is where it stops, in path units:
+     the drawing grows with the screen and the section doesn't, hence the vw. */
+  .strip-talks {
+    --len: 3280px; /* whole path */
+    stroke-dasharray: calc(var(--drawn, 1) * (var(--len) + 20px)) 9999px;
+    stroke-dashoffset: 20px; /* no dot at the start before it is drawn */
+  }
+  @media (min-width: 415px) {
+    .strip-talks { stroke-linecap: round; }
+    .strip-talks-s { --len: 2515px; }
+    .strip-talks-m { --len: calc(3908px - 270vw); }
+  }
+  @media (min-width: 768px) {
+    .strip-talks-m { --len: max(4629px - 285vw, 2681px - 86vw); }
+  }
+  html[data-no-effects] #talks div:has(> svg > .strip-talks, > svg > g > .strip-talks) {
+    z-index: -1 !important;
+  }
+</style>
+
 <script>
   import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (!document.documentElement.hasAttribute('data-no-effects')) {
+    // The short strip finishes earlier, while its tip is still well in view.
+    const short = window.matchMedia('(min-width: 415px)');
+    gsap.fromTo('.strip-talks', { '--drawn': 0 }, {
+      '--drawn': 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#talks',
+        start: 'top 85%',
+        end: () => (short.matches ? 'bottom 55%' : 'bottom 20%'),
+        scrub: 1.5,
+      },
+    });
+  }
 
   if (!document.documentElement.hasAttribute('data-no-effects')) {
     const preview     = document.getElementById('talk-preview') as HTMLElement;
